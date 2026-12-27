@@ -5,7 +5,7 @@ const KEYS = {
     recent: "amma.recent"
 };
 
-const MAX_ACTIVE_DAYS = 5;
+const MAX_ACTIVE_DAYS = 7;
 const PROBABLY_FINISHED_DAYS = 3;
 
 const state = {
@@ -15,7 +15,7 @@ const state = {
     today: null,
     recent: [],
     meal: "LUNCH",
-    effort: "EASY",
+    effort: null,
     currentPicks: [],
     ateChickenThisWeek: null,
     hasChickenToday: null,
@@ -220,7 +220,12 @@ function recordTodayPick(meal, dishNames) {
     if (!state.today || state.today.date !== today) {
         state.today = { date: today, picked: [] };
     }
-    state.today.picked.push({ meal: meal, dishes: dishNames.slice() });
+    const existing = new Set(getPickedToday().map((n) => n.toLowerCase()));
+    const toAdd = dishNames.filter((n) => !existing.has(n.toLowerCase()));
+    if (toAdd.length === 0) {
+        return;
+    }
+    state.today.picked.push({ meal: meal, dishes: toAdd });
     saveToday();
 }
 
@@ -569,6 +574,7 @@ function showPickResult(data, animatePop) {
     pickIdleTextEl.classList.add("hidden");
 
     if (data.ask) {
+        state.currentPicks = [];
         renderSundayPrompt(data.ask);
         pickedAreaEl.classList.add("hidden");
         pickEmptyMessageEl.classList.add("hidden");
@@ -580,7 +586,12 @@ function showPickResult(data, animatePop) {
     const dishes = Array.isArray(data.dishes) ? data.dishes : [];
     const nonVegOptions = Array.isArray(data.nonVegOptions) ? data.nonVegOptions : [];
 
+    state.currentPicks = [];
     state.currentPicks = dishes.slice();
+
+    if (dishes.length > 0) {
+        recordTodayPick(state.meal, dishes);
+    }
 
     nonVegOffersEl.innerHTML = "";
     if (nonVegOptions.length > 0) {
@@ -591,6 +602,7 @@ function showPickResult(data, animatePop) {
             btn.textContent = opt;
             btn.addEventListener("click", () => {
                 state.currentPicks = [opt];
+                recordTodayPick(state.meal, [opt]);
                 pickedNamesEl.innerHTML = "";
                 const p = document.createElement("p");
                 p.className = prefersReducedMotion() ? "picked-dish-name" : "picked-dish-name pop";
@@ -636,7 +648,9 @@ function runFlickerThenShow(data) {
         flickerTimer = null;
     }
 
-    const pool = getActiveDishes().map((d) => d.name);
+    const pool = getActiveDishes()
+        .filter((d) => state.effort === null || d.effort === state.effort)
+        .map((d) => d.name);
     const shouldFlicker = !prefersReducedMotion() && !data.ask && data.dishes && data.dishes.length > 0 && pool.length > 1;
 
     if (!shouldFlicker) {
@@ -887,7 +901,8 @@ effortButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
         effortButtons.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        state.effort = btn.dataset.effort;
+        const val = btn.dataset.effort;
+        state.effort = val === "ANY" ? null : val;
     });
 });
 

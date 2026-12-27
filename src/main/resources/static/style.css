@@ -235,6 +235,10 @@ body {
     border-radius: 14px;
 }
 
+.segmented-control.effort-control {
+    grid-template-columns: repeat(4, 1fr);
+}
+
 .seg-btn {
     min-height: 56px;
     padding: 8px 6px;
