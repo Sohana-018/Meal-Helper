@@ -52,6 +52,7 @@ const sundayContentEl = document.getElementById("sundayContent");
 
 const pickBtn = document.getElementById("pickBtn");
 const pickIdleTextEl = document.getElementById("pickIdleText");
+const goToKitchenBtn = document.getElementById("goToKitchenBtn");
 const pickedAreaEl = document.getElementById("pickedArea");
 const pickedNamesEl = document.getElementById("pickedNames");
 const pickMessageEl = document.getElementById("pickMessage");
@@ -854,6 +855,18 @@ function renderHistory() {
     }
 }
 
+function setActiveView(view) {
+    navButtons.forEach((b) => {
+        b.classList.toggle("active", b.dataset.nav === view);
+    });
+    if (shellEl) {
+        shellEl.dataset.view = view;
+    }
+    if (view === "history") {
+        renderHistory();
+    }
+}
+
 async function init() {
     if (railDateEl) {
         railDateEl.textContent = formatRailDate();
@@ -861,17 +874,15 @@ async function init() {
 
     navButtons.forEach((btn) => {
         btn.addEventListener("click", () => {
-            const view = btn.dataset.nav;
-            navButtons.forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-            if (shellEl) {
-                shellEl.dataset.view = view;
-            }
-            if (view === "history") {
-                renderHistory();
-            }
+            setActiveView(btn.dataset.nav);
         });
     });
+
+    if (goToKitchenBtn) {
+        goToKitchenBtn.addEventListener("click", () => {
+            setActiveView("kitchen");
+        });
+    }
 
     const response = await fetch("/api/dishes");
     if (response.ok) {
@@ -893,6 +904,10 @@ async function init() {
     renderDishes();
     renderQuickAdd();
     renderHistory();
+
+    if (getActiveDishes().length === 0) {
+        setActiveView("kitchen");
+    }
 }
 
 dishInputEl.addEventListener("input", () => {

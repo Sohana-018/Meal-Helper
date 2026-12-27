@@ -8,6 +8,10 @@
 </head>
 <body>
     <div class="shell" data-view="today">
+        <div class="mobile-title-bar" aria-hidden="false">
+            <span class="mobile-title">Amma's Meal Helper</span>
+        </div>
+
         <aside class="rail" aria-label="Main navigation">
             <h1 class="rail-title">Amma's Meal Helper</h1>
             <nav class="rail-nav">
@@ -27,7 +31,10 @@
 
                 <section class="card pick-result-card" aria-labelledby="pick-heading">
                     <h2 id="pick-heading" class="sr-only">Pick result</h2>
-                    <p id="pickIdleText" class="pick-idle-text">Your picks will show up here when you press Pick for me.</p>
+                    <div id="pickIdleText" class="pick-idle-wrap">
+                        <p class="pick-idle-text">Your picks will show up here when you press Pick for me.</p>
+                        <button type="button" id="goToKitchenBtn" class="btn btn-secondary">Add vegetables</button>
+                    </div>
                     <div id="pickedArea" class="picked-area hidden" aria-live="polite">
                         <div id="pickedNames" class="picked-names"></div>
                         <p id="pickMessage" class="meta-text"></p>
@@ -120,7 +127,7 @@
 
             <details id="commonFoodWrap" class="kitchen-section common-food-details">
                 <summary class="common-food-summary">
-                    <span>Common food at home</span>
+                    <span>Common dishes you can add</span>
                     <span id="commonFoodCount" class="heading-count"></span>
                 </summary>
                 <div id="commonFoodList" class="chip-grid common-food-list" aria-live="polite"></div>

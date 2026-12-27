@@ -30,7 +30,29 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    padding-bottom: 76px;
+    padding-bottom: 132px;
+}
+
+.mobile-title-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 64px;
+    z-index: 29;
+    height: 56px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    background-color: var(--card);
+    border-bottom: 1px solid var(--rail-border);
+    border-top: 1px solid var(--rail-border);
+}
+
+.mobile-title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
 }
 
 /* Fixed bottom tab bar on phones */
@@ -149,6 +171,18 @@ body {
 .pick-result-card {
     text-align: center;
     padding: 40px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+}
+
+.pick-idle-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
 }
 
 .pick-idle-text {
@@ -732,6 +766,10 @@ body {
 
 /* Tablet / Medium Desktop (900px - 1200px): 240px rail + 1 column (Kitchen stacked under Today) */
 @media (min-width: 900px) {
+    .mobile-title-bar {
+        display: none;
+    }
+
     .shell {
         display: grid;
         grid-template-columns: 240px 1fr;
@@ -832,6 +870,16 @@ body {
         grid-column: 2;
         grid-row: 1;
         padding: 32px;
+        min-height: 100vh;
+    }
+
+    .today-view {
+        flex: 1;
+    }
+
+    .pick-result-card {
+        flex: 1;
+        min-height: 320px;
     }
 
     .right-panel {
