@@ -175,7 +175,8 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 220px;
+    min-height: 240px;
+    flex: 0 0 auto;
 }
 
 .pick-idle-wrap {
@@ -726,6 +727,24 @@ body {
     gap: 10px;
 }
 
+.inline-history {
+    display: none;
+}
+
+.inline-history-heading {
+    margin: 8px 0 10px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+}
+
+.inline-history .history-row {
+    min-height: 44px;
+    padding: 10px 14px;
+    align-items: center;
+}
+
 /* History View (no card wrapper, alternating rows) */
 .history-rows {
     display: flex;
@@ -921,13 +940,8 @@ body {
         min-height: 100vh;
     }
 
-    .today-view {
-        flex: 1;
-    }
-
-    .pick-result-card {
-        flex: 1;
-        min-height: 320px;
+    .inline-history {
+        display: block;
     }
 
     .right-panel {

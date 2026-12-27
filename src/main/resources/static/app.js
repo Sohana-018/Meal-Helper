@@ -27,6 +27,7 @@ const shellEl = document.querySelector(".shell");
 const navButtons = document.querySelectorAll(".nav-item");
 const railDateEl = document.getElementById("railDate");
 const historyRowsEl = document.getElementById("historyRows");
+const inlineHistoryRowsEl = document.getElementById("inlineHistoryRows");
 const dishListEl = document.getElementById("dishList");
 const dishCountEl = document.getElementById("dishCount");
 const dishEmptyStateEl = document.getElementById("dishEmptyState");
@@ -819,11 +820,11 @@ function formatShortDate(isoDate) {
     }).format(d);
 }
 
-function renderHistory() {
-    if (!historyRowsEl) {
+function renderHistoryInto(container, emptyText) {
+    if (!container) {
         return;
     }
-    historyRowsEl.innerHTML = "";
+    container.innerHTML = "";
 
     const cutoffDate = new Date(todayIST() + "T00:00:00Z");
     cutoffDate.setUTCDate(cutoffDate.getUTCDate() - 6);
@@ -837,8 +838,8 @@ function renderHistory() {
     if (recent.length === 0) {
         const empty = document.createElement("p");
         empty.className = "history-empty";
-        empty.textContent = "Nothing cooked in the last 7 days yet.";
-        historyRowsEl.appendChild(empty);
+        empty.textContent = emptyText;
+        container.appendChild(empty);
         return;
     }
 
@@ -861,8 +862,13 @@ function renderHistory() {
         row.appendChild(dateEl);
         row.appendChild(mealEl);
         row.appendChild(dishesEl);
-        historyRowsEl.appendChild(row);
+        container.appendChild(row);
     }
+}
+
+function renderHistory() {
+    renderHistoryInto(historyRowsEl, "Nothing cooked in the last 7 days yet.");
+    renderHistoryInto(inlineHistoryRowsEl, "Nothing cooked yet.");
 }
 
 function setActiveView(view) {
