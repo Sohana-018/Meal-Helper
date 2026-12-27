@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amma's Meal Helper</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="shell" data-view="today">
+        <aside class="rail" aria-label="Main navigation">
+            <h1 class="rail-title">Amma's Meal Helper</h1>
+            <nav class="rail-nav">
+                <button type="button" class="nav-item active" data-nav="today">Today</button>
+                <button type="button" class="nav-item" data-nav="kitchen">Kitchen</button>
+                <button type="button" class="nav-item" data-nav="history">History</button>
+            </nav>
+            <p id="railDate" class="rail-date"></p>
+        </aside>
+
+        <main class="center-panel">
+            <section id="todayView" class="view-section today-view" aria-label="Today">
+                <section id="sundayCard" class="card sunday-card hidden" aria-labelledby="sunday-heading">
+                    <h2 id="sunday-heading">Sunday check</h2>
+                    <div id="sundayContent"></div>
+                </section>
+
+                <section class="card pick-result-card" aria-labelledby="pick-heading">
+                    <h2 id="pick-heading" class="sr-only">Pick result</h2>
+                    <p id="pickIdleText" class="pick-idle-text">Your picks will show up here when you press Pick for me.</p>
+                    <div id="pickedArea" class="picked-area hidden" aria-live="polite">
+                        <div id="pickedNames" class="picked-names"></div>
+                        <p id="pickMessage" class="meta-text"></p>
+                        <div id="nonVegOffers" class="non-veg-offers hidden"></div>
+                    </div>
+                    <p id="pickEmptyMessage" class="pick-idle-text hidden" aria-live="polite"></p>
+                    <p id="cookConfirmation" class="confirmation-text hidden" aria-live="polite"></p>
+                </section>
+
+                <div class="controls-row">
+                    <section class="segmented-group" aria-labelledby="meal-heading">
+                        <h2 id="meal-heading" class="control-label">Which meal?</h2>
+                        <div class="segmented-control" role="group" aria-label="Meal selection">
+                            <button type="button" class="seg-btn meal-btn" data-meal="BREAKFAST">Breakfast</button>
+                            <button type="button" class="seg-btn meal-btn active" data-meal="LUNCH">Lunch</button>
+                            <button type="button" class="seg-btn meal-btn" data-meal="DINNER">Dinner</button>
+                        </div>
+                    </section>
+
+                    <section class="segmented-group" aria-labelledby="effort-heading">
+                        <h2 id="effort-heading" class="control-label">How much work today?</h2>
+                        <div class="segmented-control" role="group" aria-label="Effort selection">
+                            <button type="button" class="seg-btn effort-btn active" data-effort="EASY">Easy</button>
+                            <button type="button" class="seg-btn effort-btn" data-effort="MEDIUM">Medium</button>
+                            <button type="button" class="seg-btn effort-btn" data-effort="HIGH">High</button>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="today-actions">
+                    <button type="button" id="pickBtn" class="btn btn-primary btn-large">Pick for me</button>
+                    <div class="action-row">
+                        <button type="button" id="pickAgainBtn" class="btn btn-secondary">Pick again</button>
+                        <button type="button" id="madeThisBtn" class="btn btn-secondary">We made this</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="historyView" class="view-section history-view hidden" aria-labelledby="history-heading">
+                <h2 id="history-heading" class="panel-heading">Last 7 days</h2>
+                <div id="historyRows" class="history-rows" aria-live="polite"></div>
+            </section>
+        </main>
+
+        <aside id="kitchenPanel" class="right-panel" aria-label="Kitchen">
+            <div class="kitchen-section">
+                <div class="heading-row">
+                    <h2 id="home-heading">Still at home</h2>
+                    <span id="dishCount" class="heading-count"></span>
+                </div>
+                <p id="dishEmptyState" class="empty-inline hidden">Nothing added yet, add what you have at home</p>
+                <div id="dishList" class="kitchen-chip-grid" aria-live="polite"></div>
+            </div>
+
+            <div class="kitchen-section">
+                <h2 id="add-heading">Add a vegetable</h2>
+                <form id="addForm" class="add-form" autocomplete="off">
+                    <label for="dishInput" class="sr-only">Vegetable or dish name</label>
+                    <input
+                        id="dishInput"
+                        type="text"
+                        placeholder="Type a vegetable name"
+                        aria-autocomplete="list"
+                        aria-controls="suggestionsList"
+                    >
+                    <button type="submit" class="btn btn-primary">Add</button>
+                </form>
+                <ul id="suggestionsList" class="suggestions hidden" role="listbox"></ul>
+
+                <div id="didYouMeanBox" class="prompt-box hidden" role="alert">
+                    <p id="didYouMeanText" class="prompt-text"></p>
+                    <div class="prompt-actions">
+                        <button type="button" id="confirmYesBtn" class="btn btn-primary">Yes</button>
+                        <button type="button" id="confirmNoBtn" class="btn btn-secondary">No</button>
+                    </div>
+                </div>
+                <p id="addFeedback" class="feedback-text" aria-live="polite"></p>
+            </div>
+
+            <div id="quickAddWrap" class="kitchen-section hidden">
+                <h2 class="sub-heading">Quick add</h2>
+                <div id="quickAddRow" class="chip-grid"></div>
+            </div>
+
+            <div id="probablyFinishedWrap" class="kitchen-section hidden" aria-labelledby="probably-heading">
+                <h2 id="probably-heading" class="sub-heading">Probably finished</h2>
+                <div id="probablyFinishedList" class="probably-finished-list" aria-live="polite"></div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
