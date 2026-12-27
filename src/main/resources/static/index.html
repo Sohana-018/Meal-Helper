@@ -20,6 +20,11 @@
                 <button type="button" class="nav-item" data-nav="history">History</button>
             </nav>
             <p id="railDate" class="rail-date"></p>
+            <div id="railSummary" class="rail-summary" aria-live="polite">
+                <p id="railCountLine" class="rail-summary-line"></p>
+                <p id="railCookedLine" class="rail-summary-line"></p>
+                <p id="railLastAddedLine" class="rail-summary-line"></p>
+            </div>
         </aside>
 
         <main class="center-panel">
@@ -131,11 +136,22 @@
             </div>
 
             <div id="commonFoodWrap" class="kitchen-section common-food-details">
-                <div class="heading-row">
-                    <h2 class="sub-heading">Common dishes you can add</h2>
-                    <span id="commonFoodCount" class="heading-count"></span>
-                </div>
-                <div id="commonFoodList" class="chip-grid common-food-list" aria-live="polite"></div>
+                <button
+                    type="button"
+                    id="commonFoodToggle"
+                    class="common-food-toggle"
+                    aria-expanded="false"
+                    aria-controls="commonFoodList"
+                >
+                    <span>Common dishes you can add</span>
+                    <span class="common-food-meta">
+                        <span id="commonFoodCount" class="heading-count"></span>
+                        <svg class="chevron-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                            <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </button>
+                <div id="commonFoodList" class="chip-grid common-food-list hidden" aria-live="polite"></div>
             </div>
         </aside>
     </div>

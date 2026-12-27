@@ -26,6 +26,9 @@ const state = {
 const shellEl = document.querySelector(".shell");
 const navButtons = document.querySelectorAll(".nav-item");
 const railDateEl = document.getElementById("railDate");
+const railCountLineEl = document.getElementById("railCountLine");
+const railCookedLineEl = document.getElementById("railCookedLine");
+const railLastAddedLineEl = document.getElementById("railLastAddedLine");
 const historyRowsEl = document.getElementById("historyRows");
 const inlineHistoryRowsEl = document.getElementById("inlineHistoryRows");
 const dishListEl = document.getElementById("dishList");
@@ -38,8 +41,11 @@ const dishInputEl = document.getElementById("dishInput");
 const suggestionsListEl = document.getElementById("suggestionsList");
 const quickAddWrapEl = document.getElementById("quickAddWrap");
 const quickAddRowEl = document.getElementById("quickAddRow");
+const commonFoodToggleBtn = document.getElementById("commonFoodToggle");
 const commonFoodCountEl = document.getElementById("commonFoodCount");
 const commonFoodListEl = document.getElementById("commonFoodList");
+
+let commonFoodOpen = false;
 const didYouMeanBoxEl = document.getElementById("didYouMeanBox");
 const didYouMeanTextEl = document.getElementById("didYouMeanText");
 const confirmYesBtn = document.getElementById("confirmYesBtn");
@@ -349,6 +355,52 @@ function renderDishes() {
 
     renderProbablyFinished();
     renderCommonFood();
+    renderRailSummary();
+}
+
+function renderRailSummary() {
+    if (!railCountLineEl || !railCookedLineEl || !railLastAddedLineEl) {
+        return;
+    }
+
+    const active = getActiveDishes();
+    const count = active.length;
+    railCountLineEl.textContent = count === 1 ? "1 dish at home" : count + " dishes at home";
+
+    const today = todayIST();
+    const cookedToday = [];
+    for (const entry of state.history) {
+        if (entry && entry.date === today && Array.isArray(entry.dishes)) {
+            for (const name of entry.dishes) {
+                if (!cookedToday.includes(name)) {
+                    cookedToday.push(name);
+                }
+            }
+        }
+    }
+    if (cookedToday.length === 0) {
+        railCookedLineEl.textContent = "Nothing cooked today";
+    } else if (cookedToday.length === 1) {
+        railCookedLineEl.textContent = "Cooked today: " + cookedToday[0];
+    } else {
+        const last = cookedToday[cookedToday.length - 1];
+        const rest = cookedToday.slice(0, -1).join(", ");
+        railCookedLineEl.textContent = "Cooked today: " + rest + " and " + last;
+    }
+
+    if (active.length === 0) {
+        railLastAddedLineEl.textContent = "";
+        railLastAddedLineEl.classList.add("hidden");
+    } else {
+        let newest = active[0];
+        for (const dish of active) {
+            if ((dish.addedAt || "") >= (newest.addedAt || "")) {
+                newest = dish;
+            }
+        }
+        railLastAddedLineEl.textContent = "Last added: " + newest.name;
+        railLastAddedLineEl.classList.remove("hidden");
+    }
 }
 
 function renderCommonFood() {
@@ -897,6 +949,14 @@ async function init() {
     if (goToKitchenBtn) {
         goToKitchenBtn.addEventListener("click", () => {
             setActiveView("kitchen");
+        });
+    }
+
+    if (commonFoodToggleBtn && commonFoodListEl) {
+        commonFoodToggleBtn.addEventListener("click", () => {
+            commonFoodOpen = !commonFoodOpen;
+            commonFoodToggleBtn.setAttribute("aria-expanded", String(commonFoodOpen));
+            commonFoodListEl.classList.toggle("hidden", !commonFoodOpen);
         });
     }
 
