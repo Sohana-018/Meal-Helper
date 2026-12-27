@@ -367,9 +367,19 @@ function renderCommonFood() {
     for (const dish of items) {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "quick-chip";
-        btn.textContent = dish.name;
-        btn.setAttribute("aria-label", "Add " + dish.name + " to Still at home");
+        btn.className = "catalogue-chip";
+        btn.setAttribute("aria-label", "Add " + dish.name + " (" + dish.effort.toLowerCase() + ")");
+
+        const nameEl = document.createElement("span");
+        nameEl.className = "catalogue-name";
+        nameEl.textContent = dish.name;
+
+        const effortEl = document.createElement("span");
+        effortEl.className = "catalogue-effort";
+        effortEl.textContent = (dish.effort || "MEDIUM").toLowerCase();
+
+        btn.appendChild(nameEl);
+        btn.appendChild(effortEl);
         btn.addEventListener("click", () => {
             addDishToLiveList(dish.name);
         });
