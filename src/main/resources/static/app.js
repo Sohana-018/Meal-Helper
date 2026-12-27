@@ -37,6 +37,8 @@ const dishInputEl = document.getElementById("dishInput");
 const suggestionsListEl = document.getElementById("suggestionsList");
 const quickAddWrapEl = document.getElementById("quickAddWrap");
 const quickAddRowEl = document.getElementById("quickAddRow");
+const commonFoodCountEl = document.getElementById("commonFoodCount");
+const commonFoodListEl = document.getElementById("commonFoodList");
 const didYouMeanBoxEl = document.getElementById("didYouMeanBox");
 const didYouMeanTextEl = document.getElementById("didYouMeanText");
 const confirmYesBtn = document.getElementById("confirmYesBtn");
@@ -344,6 +346,34 @@ function renderDishes() {
     }
 
     renderProbablyFinished();
+    renderCommonFood();
+}
+
+function renderCommonFood() {
+    if (!commonFoodListEl || !commonFoodCountEl) {
+        return;
+    }
+
+    const liveSet = new Set(state.dishes.map((d) => d.name.toLowerCase()));
+    const items = state.catalogue
+        .filter((dish) => !liveSet.has(dish.name.toLowerCase()))
+        .slice()
+        .sort((a, b) => a.name.localeCompare(b.name));
+
+    commonFoodCountEl.textContent = String(items.length);
+    commonFoodListEl.innerHTML = "";
+
+    for (const dish of items) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quick-chip";
+        btn.textContent = dish.name;
+        btn.setAttribute("aria-label", "Add " + dish.name + " to Still at home");
+        btn.addEventListener("click", () => {
+            addDishToLiveList(dish.name);
+        });
+        commonFoodListEl.appendChild(btn);
+    }
 }
 
 function renderProbablyFinished() {

@@ -562,6 +562,39 @@ body {
     outline-offset: 2px;
 }
 
+.common-food-details {
+    padding-top: 12px;
+    border-top: 1px solid var(--rail-border);
+}
+
+.common-food-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+}
+
+.common-food-summary::-webkit-details-marker {
+    display: none;
+}
+
+.common-food-summary:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 8px;
+}
+
+.common-food-list {
+    margin-top: 10px;
+}
+
 .sub-heading {
     margin: 0;
     font-size: 16px;

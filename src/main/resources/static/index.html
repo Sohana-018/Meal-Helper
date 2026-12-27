@@ -75,15 +75,6 @@
 
         <aside id="kitchenPanel" class="right-panel" aria-label="Kitchen">
             <div class="kitchen-section">
-                <div class="heading-row">
-                    <h2 id="home-heading">Still at home</h2>
-                    <span id="dishCount" class="heading-count"></span>
-                </div>
-                <p id="dishEmptyState" class="empty-inline hidden">Nothing added yet, add what you have at home</p>
-                <div id="dishList" class="kitchen-chip-grid" aria-live="polite"></div>
-            </div>
-
-            <div class="kitchen-section">
                 <h2 id="add-heading">Add a vegetable</h2>
                 <form id="addForm" class="add-form" autocomplete="off">
                     <label for="dishInput" class="sr-only">Vegetable or dish name</label>
@@ -113,10 +104,27 @@
                 <div id="quickAddRow" class="chip-grid"></div>
             </div>
 
+            <div class="kitchen-section">
+                <div class="heading-row">
+                    <h2 id="home-heading">Still at home</h2>
+                    <span id="dishCount" class="heading-count"></span>
+                </div>
+                <p id="dishEmptyState" class="empty-inline hidden">Nothing added yet, add what you have at home</p>
+                <div id="dishList" class="kitchen-chip-grid" aria-live="polite"></div>
+            </div>
+
             <div id="probablyFinishedWrap" class="kitchen-section hidden" aria-labelledby="probably-heading">
                 <h2 id="probably-heading" class="sub-heading">Probably finished</h2>
                 <div id="probablyFinishedList" class="probably-finished-list" aria-live="polite"></div>
             </div>
+
+            <details id="commonFoodWrap" class="kitchen-section common-food-details">
+                <summary class="common-food-summary">
+                    <span>Common food at home</span>
+                    <span id="commonFoodCount" class="heading-count"></span>
+                </summary>
+                <div id="commonFoodList" class="chip-grid common-food-list" aria-live="polite"></div>
+            </details>
         </aside>
     </div>
 
