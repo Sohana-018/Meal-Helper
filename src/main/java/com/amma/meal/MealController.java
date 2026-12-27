@@ -1,11 +1,13 @@
 package com.amma.meal;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.Clock;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -24,9 +26,16 @@ public class MealController {
     private static final String EMPTY_MESSAGE = "Try another effort level or add a vegetable.";
 
     private final DishCatalogue catalogue;
+    private final Clock clock;
 
+    @Autowired
     public MealController(DishCatalogue catalogue) {
+        this(catalogue, Clock.system(AmmaMealHelperApplication.INDIA_ZONE));
+    }
+
+    public MealController(DishCatalogue catalogue, Clock clock) {
         this.catalogue = catalogue;
+        this.clock = clock;
     }
 
     @GetMapping("/dishes")
@@ -74,7 +83,7 @@ public class MealController {
                 .collect(Collectors.toCollection(ArrayList::new));
 
         // 5. Sunday rule in Asia/Kolkata for LUNCH or DINNER
-        LocalDate today = LocalDate.now(AmmaMealHelperApplication.INDIA_ZONE);
+        LocalDate today = LocalDate.now(clock);
         boolean isSundayMeal = today.getDayOfWeek() == DayOfWeek.SUNDAY
                 && (request.meal() == Meal.LUNCH || request.meal() == Meal.DINNER);
 
